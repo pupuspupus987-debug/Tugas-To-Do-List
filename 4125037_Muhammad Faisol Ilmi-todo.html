@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T13. Aplikasi To-Do List</title>
+  <link rel="stylesheet" href="4125037_Muhammad Faisol Ilmi-style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__judul">Aplikasi To-Do List</h1>
+      <p class="app__subjudul">Catat tugasmu, tandai yang sudah selesai, dan hapus yang tidak diperlukan.</p>
+    </header>
+
+    <!-- Form tambah tugas: tombol Tambah dan tombol Enter sama-sama memicu submit -->
+    <form id="form-tugas" class="form-tugas" autocomplete="off" novalidate>
+      <input
+        id="input-tugas"
+        class="input-tugas"
+        type="text"
+        placeholder="Tulis tugas baru..."
+        aria-label="Tulis tugas baru"
+        maxlength="120"
+      />
+      <button type="submit" class="tombol-tambah">Tambah</button>
+    </form>
+    <p id="pesan-error" class="pesan-error" role="alert" hidden>Tugas tidak boleh kosong!</p>
+
+    <!-- Ringkasan jumlah tugas dan filter tampilan -->
+    <div class="toolbar">
+      <span id="jumlah-tersisa" class="jumlah-tersisa">0 tugas tersisa dari 0 tugas</span>
+      <div class="filter" role="group" aria-label="Filter tugas">
+        <button type="button" class="tombol-filter aktif" data-filter="semua" aria-pressed="true">Semua</button>
+        <button type="button" class="tombol-filter" data-filter="aktif" aria-pressed="false">Aktif</button>
+        <button type="button" class="tombol-filter" data-filter="selesai" aria-pressed="false">Selesai</button>
+      </div>
+    </div>
+
+    <!-- Daftar tugas diisi oleh JavaScript dengan createElement + appendChild -->
+    <ul id="daftar-tugas" class="daftar-tugas" aria-live="polite"></ul>
+    <p id="daftar-kosong" class="daftar-kosong">Belum ada tugas. Tambahkan tugas pertamamu!</p>
+
+    <footer class="app__footer">
+      Dibuat oleh Muhammad Faisol Ilmi (4125037) &mdash; Tugas Minggu 13
+    </footer>
+  </main>
+
+  <script src="4125037_Muhammad Faisol Ilmi-script.js"></script>
+</body>
+</html>

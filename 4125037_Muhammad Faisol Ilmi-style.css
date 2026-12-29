@@ -1,0 +1,323 @@
+/* ============================================================
+   Aplikasi To-Do List - Styling
+   Muhammad Faisol Ilmi (4125037)
+   ============================================================ */
+
+:root {
+  --warna-latar-1: #eef2ff;
+  --warna-latar-2: #e0f2fe;
+  --warna-kartu: #ffffff;
+  --warna-utama: #4f46e5;
+  --warna-utama-gelap: #4338ca;
+  --warna-teks: #1e293b;
+  --warna-teks-redup: #64748b;
+  --warna-garis: #e2e8f0;
+  --warna-sukses: #16a34a;
+  --warna-sukses-teks: #166534;
+  --warna-sukses-latar: #f0fdf4;
+  --warna-sukses-garis: #86efac;
+  --warna-hapus: #dc2626;
+  --warna-hapus-latar: #fee2e2;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Elemen yang diberi atribut hidden (mis. item hasil filter) harus benar-benar tersembunyi */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--warna-teks);
+  background: linear-gradient(135deg, var(--warna-latar-1) 0%, var(--warna-latar-2) 100%);
+}
+
+/* ---------- Kartu utama ---------- */
+.app {
+  width: 100%;
+  max-width: 560px;
+  padding: 32px;
+  background-color: var(--warna-kartu);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(30, 41, 59, 0.12);
+}
+
+.app__header {
+  margin-bottom: 24px;
+}
+
+.app__judul {
+  margin-bottom: 6px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--warna-teks);
+}
+
+.app__subjudul {
+  font-size: 0.925rem;
+  line-height: 1.5;
+  color: var(--warna-teks-redup);
+}
+
+/* ---------- Form tambah tugas ---------- */
+.form-tugas {
+  display: flex;
+  gap: 10px;
+}
+
+.input-tugas {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--warna-teks);
+  background-color: #f8fafc;
+  border: 2px solid var(--warna-garis);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-tugas::placeholder {
+  color: #94a3b8;
+}
+
+.input-tugas:focus {
+  background-color: #ffffff;
+  border-color: var(--warna-utama);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+.input-tugas--error,
+.input-tugas--error:focus {
+  background-color: #fff5f5;
+  border-color: var(--warna-hapus);
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.15);
+}
+
+.tombol-tambah {
+  padding: 13px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: var(--warna-utama);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.tombol-tambah:hover {
+  background-color: var(--warna-utama-gelap);
+}
+
+.tombol-tambah:active {
+  transform: scale(0.97);
+}
+
+.tombol-tambah:focus-visible,
+.tombol-filter:focus-visible,
+.tugas__hapus:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.45);
+  outline-offset: 2px;
+}
+
+.pesan-error {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--warna-hapus);
+}
+
+/* ---------- Toolbar: jumlah tugas + filter ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--warna-garis);
+}
+
+.jumlah-tersisa {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--warna-teks-redup);
+}
+
+.filter {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  background-color: #f1f5f9;
+  border-radius: 10px;
+}
+
+.tombol-filter {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--warna-teks-redup);
+  background-color: transparent;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tombol-filter:hover {
+  color: var(--warna-teks);
+}
+
+.tombol-filter.aktif {
+  color: #ffffff;
+  background-color: var(--warna-utama);
+}
+
+/* ---------- Daftar tugas ---------- */
+.daftar-tugas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.tugas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: #ffffff;
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tugas:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+}
+
+.tugas__checkbox {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--warna-sukses);
+  cursor: pointer;
+}
+
+.tugas__teks {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.975rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.tugas__hapus {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font-size: 0.825rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--warna-hapus);
+  background-color: var(--warna-hapus-latar);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tugas__hapus:hover {
+  color: #ffffff;
+  background-color: var(--warna-hapus);
+}
+
+/* ---------- Tugas selesai: pembeda visual yang jelas ---------- */
+.tugas.selesai {
+  background-color: var(--warna-sukses-latar);
+  border-color: var(--warna-sukses-garis);
+}
+
+.tugas.selesai .tugas__teks {
+  color: var(--warna-sukses-teks);
+  text-decoration: line-through;
+  text-decoration-color: var(--warna-sukses);
+  text-decoration-thickness: 2px;
+  opacity: 0.7;
+}
+
+/* ---------- Pesan saat daftar kosong ---------- */
+.daftar-kosong {
+  padding: 28px 16px;
+  font-size: 0.925rem;
+  text-align: center;
+  color: var(--warna-teks-redup);
+  background-color: #f8fafc;
+  border: 2px dashed var(--warna-garis);
+  border-radius: var(--radius);
+}
+
+/* ---------- Footer ---------- */
+.app__footer {
+  margin-top: 24px;
+  font-size: 0.78rem;
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* ---------- Tampilan layar kecil ---------- */
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .app {
+    padding: 22px 18px;
+  }
+
+  .app__judul {
+    font-size: 1.45rem;
+  }
+
+  .form-tugas {
+    flex-direction: column;
+  }
+
+  .tombol-tambah {
+    width: 100%;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter {
+    justify-content: center;
+  }
+
+  .tugas {
+    padding: 12px;
+  }
+}
